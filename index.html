@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos de Inglés - Índice Principal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .level-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .level-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .level-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .level-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .course-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-width: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .course-btn:hover::before {
+            left: 100%;
+        }
+
+        .course-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Colores por grupos de niveles */
+        .beginner .level-title { background: linear-gradient(45deg, #FF6B6B, #FF8E53); }
+        .beginner .course-btn { background: linear-gradient(45deg, #FF6B6B, #FF8E53); }
+
+        .elementary .level-title { background: linear-gradient(45deg, #4ECDC4, #26D0CE); }
+        .elementary .course-btn { background: linear-gradient(45deg, #4ECDC4, #26D0CE); }
+
+        .intermediate .level-title { background: linear-gradient(45deg, #45B7D1, #96CEB4); }
+        .intermediate .course-btn { background: linear-gradient(45deg, #45B7D1, #96CEB4); }
+
+        .upper-intermediate .level-title { background: linear-gradient(45deg, #F093FB, #F5576C); }
+        .upper-intermediate .course-btn { background: linear-gradient(45deg, #F093FB, #F5576C); }
+
+        .advanced .level-title { background: linear-gradient(45deg, #667eea, #764ba2); }
+        .advanced .course-btn { background: linear-gradient(45deg, #667eea, #764ba2); }
+
+        .proficiency .level-title { background: linear-gradient(45deg, #FF9A8B, #A8E6CF); }
+        .proficiency .course-btn { background: linear-gradient(45deg, #FF9A8B, #A8E6CF); }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .levels-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .course-btn {
+                padding: 10px 16px;
+                font-size: 0.8rem;
+                min-width: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Cursos de Inglés</h1>
+            <p>Selecciona tu nivel para comenzar a aprender</p>
+        </div>
+
+        <div class="levels-grid">
+            <!-- Principiante (Levels 1-3) -->
+            <div class="level-section beginner">
+                <div class="level-title">🌱 Principiante (A1)</div>
+                <div class="level-buttons">
+                    <a href="https://english-level-1a.netlify.app/#/" class="course-btn" target="_blank">1A</a>
+                    <a href="https://english-level-1b.netlify.app/#/" class="course-btn" target="_blank">1B</a>
+                    <a href="https://english-level-1c.netlify.app/#/" class="course-btn" target="_blank">1C</a>
+                </div>
+            </div>
+
+            <div class="level-section beginner">
+                <div class="level-title">🌿 Principiante Plus</div>
+                <div class="level-buttons">
+                    <a href="https://english-level-2a.netlify.app/#/" class="course-btn" target="_blank">2A</a>
+                    <a href="https://english-level-2b.netlify.app/#/" class="course-btn" target="_blank">2B</a>
+                    <a href="https://english-level-2c.netlify.app/#/" class="course-btn" target="_blank">2C</a>
+                </div>
+            </div>
+
+            <div class="level-section beginner">
+                <div class="level-title">🌳 Pre-Elemental</div>
+                <div class="level-buttons">
+                    <a href="https://english-level-3a.netlify.app/#/" class="course-btn" target="_blank">3A</a>
+                    <a href="https://english-level-3b.netlify.app/#/" class="course-btn" target="_blank">3B</a>
+                    <a href="https://english-level-3c.netlify.app/#/" class="course-btn" target="_blank">3C</a>
+                </div>
+            </div>
+
+            <!-- Elemental (Levels 4-6) -->
+            <div class="level-section elementary">
+                <div class="level-title">⭐ Elemental (A2)</div>
+                <div class="level-buttons">
+                    <a href="https://english-level-4a.netlify.app/#/" class="course-btn" target="_blank">4A</a>
+                    <a href="https://english-level-4b.netlify.app/#/" class="course-btn" target="_blank">4B</a>
+                    <a href="https://english-level-4c.netlify.app/#/" class="course-btn" target="_blank">4C</a>
+                </div>
+            </div>
+
+            <div class="level-section elementary">
+                <div class="level-title">🌟 Elemental Plus</div>
+                <div class="level-buttons">
+                    <a href="https://english-level-5a.netlify.app/#/" class="course-btn" target="_blank">5A</a>
+                    <a href="https://english-level-5b.netlify.app/#/" class="course-btn" target="_blank">5B</a>
+                    <a href="https://english-level-5c.netlify.app/#/" class="course-btn" target="_blank">5C</a>
+                </div>
+            </div>
+
+            <div class="level-section elementary">
+                <div class="level-title">💫 Pre-Intermedio</div>
+                <div class="level-buttons">
+                    <a href="https://english-level-6a.netlify.app/#/" class="course-btn" target="_blank">6A</a>
+                    <a href="https://english-level-6b.netlify.app/#/" class="course-btn" target="_blank">6B</a>
+                    <a href="https://english-level-6c.netlify.app/#/" class="course-btn" target="_blank">6C</a>
+                </div>
+            </div>
+
+            <!-- Intermedio (Levels 7-9) -->
+            <div class="level-section intermediate">
+                <div class="level-title">🚀 Intermedio (B1)</div>
+                <div class="level-buttons">
+                    <a href="https://english-level-7a.netlify.app/#/" class="course-btn" target="_blank">7A</a>
+                    <a href="https://english-level-7b.netlify.app/#/" class="course-btn" target="_blank">7B</a>
+                    <a href="https://english-level-7c.netlify.app/#/" class="course-btn" target="_blank">7C</a>
+                </div>
+            </div>
+
+            <div class="level-section intermediate">
+                <div class="level-title">🎯 Intermedio Plus</div>
+                <div class="level-buttons">
+                    <a href="https://english-level-8a.netlify.app/#/" class="course-btn" target="_blank">8A</a>
+                    <a href="https://english-level-8b.netlify.app/#/" class="course-btn" target="_blank">8B</a>
+                    <a href="https://english-level-8c.netlify.app/#/" class="course-btn" target="_blank">8C</a>
+                </div>
+            </div>
+
+            <div class="level-section intermediate">
+                <div class="level-title">⚡ Intermedio Alto</div>
+                <div class="level-buttons">
+                    <a href="https://english-level-9a.netlify.app/#/" class="course-btn" target="_blank">9A</a>
+                    <a href="https://english-level-9b.netlify.app/#/" class="course-btn" target="_blank">9B</a>
+                    <a href="https://english-level-9c.netlify.app/#/" class="course-btn" target="_blank">9C</a>
+                </div>
+            </div>
+
+            <!-- Intermedio Superior (Levels 10-11) -->
+            <div class="level-section upper-intermediate">
+                <div class="level-title">🔥 Intermedio Superior (B2)</div>
+                <div class="level-buttons">
+                    <a href="https://english-level-10a.netlify.app/#/" class="course-btn" target="_blank">10A</a>
+                    <a href="https://english-level-10b.netlify.app/#/" class="course-btn" target="_blank">10B</a>
+                </div>
+            </div>
+
+            <div class="level-section upper-intermediate">
+                <div class="level-title">💪 Intermedio Superior Plus</div>
+                <div class="level-buttons">
+                    <a href="https://english-level-11a.netlify.app/#/" class="course-btn" target="_blank">11A</a>
+                    <a href="https://english-level-11b.netlify.app/#/" class="course-btn" target="_blank">11B</a>
+                    <a href="https://english-level-11c.netlify.app/#/" class="course-btn" target="_blank">11C</a>
+                </div>
+            </div>
+
+            <!-- Avanzado (Level 12) -->
+            <div class="level-section advanced">
+                <div class="level-title">🎓 Avanzado (C1)</div>
+                <div class="level-buttons">
+                    <a href="https://english-level-12a.netlify.app/#/" class="course-btn" target="_blank">12A</a>
+                    <a href="https://english-level-12b.netlify.app/#/" class="course-btn" target="_blank">12B</a>
+                </div>
+            </div>
+
+            <!-- Competencia (Level 13) -->
+            <div class="level-section proficiency">
+                <div class="level-title">👑 Competencia (C2)</div>
+                <div class="level-buttons">
+                    <a href="https://english-level-13a.netlify.app/#/" class="course-btn" target="_blank">13A</a>
+                    <a href="https://english-level-13b.netlify.app/#/" class="course-btn" target="_blank">13B</a>
+                    <a href="https://english-level-13c.netlify.app/#/" class="course-btn" target="_blank">13C</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>✨ Selecciona tu nivel y comienza tu viaje hacia la fluidez en inglés ✨</p>
+        </div>
+    </div>
+
+    <script>
+        // Agregar efectos de sonido y feedback visual
+        document.querySelectorAll('.course-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // Crear efecto de onda
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Agregar estilos CSS para el efecto ripple
+        const style = document.createElement('style');
+        style.textContent = `
+            .course-btn {
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .ripple {
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.6);
+                transform: scale(0);
+                animation: ripple-animation 0.6s linear;
+                pointer-events: none;
+            }
+            
+            @keyframes ripple-animation {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Mostrar información del nivel al hacer hover
+        document.querySelectorAll('.level-section').forEach(section => {
+            section.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+            });
+            
+            section.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
